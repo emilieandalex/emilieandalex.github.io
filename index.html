@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex and Sam’s wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4f8;--ink:#26213a;--heather:#59407a;--moss:#53684a;--line:#c9c5d8;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.15}
+header{background:var(--heather);color:#fff;padding:18vh 24px 12vh}
+header div,section,nav{max-width:640px;margin:auto}
+h1{font-size:clamp(3rem,12vw,6rem);margin:0 0 16px}
+nav{display:flex;gap:24px;padding:16px 24px;flex-wrap:wrap}
+a{color:var(--heather)}
+section{padding:40px 24px;border-top:1px solid var(--line)}
+h2{font-size:2rem;margin-top:0}
+dt{font-weight:700;color:var(--moss)}
+dd{margin:0 0 20px}
+fieldset{border:0;margin:0 0 20px;padding:0}
+fieldset fieldset{border-left:3px solid var(--moss);padding-left:16px;margin-top:12px}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;margin-bottom:12px}
+input:not([type=radio]),select,textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:inherit}
+input[type=radio]{accent-color:var(--heather);margin-right:8px}
+button{font:700 1rem Karla,sans-serif;background:var(--heather);color:#fff;border:0;border-radius:4px;padding:14px 28px;cursor:pointer}
+.trap{position:absolute;left:-9999px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<!-- EDIT: names, date and venue -->
+<header><div>
+  <h1>Alex and Sam</h1>
+  <p>Saturday 12 June 2027<br>The Venue Name, Town</p>
+</div></header>
+
+<nav><a href="#day">The day</a><a href="#travel">Travel and stay</a><a href="#rsvp">RSVP</a></nav>
+
+<section id="day">
+  <h2>The day</h2>
+  <dl>
+    <dt>Welcome drinks, Friday 11 June, 7pm</dt><dd>The Pub Name. Come and say hello the night before.</dd>
+    <dt>Ceremony, Saturday, 2pm</dt><dd>The Venue Name. Please arrive by 1.30pm.</dd>
+    <dt>Dinner and dancing, 5pm to late</dt><dd>Same place.</dd>
+    <dt>What to wear</dt><dd>Smart. Kilts very welcome.</dd>
+  </dl>
+</section>
+
+<section id="travel">
+  <h2>Travel and stay</h2>
+  <p>Add the venue address, parking, the nearest station, taxi numbers and a few places to stay.</p>
+  <h3>Gifts</h3>
+  <p>Add your gift list or a note here.</p>
+</section>
+
+<section id="rsvp">
+  <h2>RSVP</h2>
+  <p>Please reply by 1 April 2027. One reply per household is perfect.</p>
+  <form id="form">
+    <label>Your name(s) <input name="names" required></label>
+    <label>Email <input type="email" name="email" required></label>
+
+    <fieldset>
+      <legend>Will you come to the wedding?</legend>
+      <label><input type="radio" name="wedding" value="Yes" required>Yes</label>
+      <label><input type="radio" name="wedding" value="No">No</label>
+      <fieldset data-show="wedding" hidden disabled>
+        <label>How many of you? <input type="number" name="wedding_count" min="1" max="10" required></label>
+        <label>Dietary needs and allergies (say who) <textarea name="dietary"></textarea></label>
+        <label>A song that will get you dancing <input name="song"></label>
+      </fieldset>
+    </fieldset>
+
+    <fieldset>
+      <legend>Will you come to the welcome drinks on Friday?</legend>
+      <label><input type="radio" name="drinks" value="Yes" required>Yes</label>
+      <label><input type="radio" name="drinks" value="No">No</label>
+      <fieldset data-show="drinks" hidden disabled>
+        <label>How many of you? <input type="number" name="drinks_count" min="1" max="10" required></label>
+        <label>When will you arrive?
+          <select name="drinks_arrival" required><option value="">Choose a time</option><option>Around 7pm</option><option>Around 8pm</option><option>9pm or later</option></select>
+        </label>
+        <fieldset>
+          <legend>Would you like a lift or shuttle?</legend>
+          <label><input type="radio" name="lift" value="Yes" required>Yes</label>
+          <label><input type="radio" name="lift" value="No">No</label>
+          <fieldset data-show="lift" hidden disabled>
+            <label>Where should we pick you up? <input name="pickup" required></label>
+          </fieldset>
+        </fieldset>
+      </fieldset>
+    </fieldset>
+
+    <label>Anything else? <textarea name="message"></textarea></label>
+    <label class="trap" aria-hidden="true">Leave blank <input name="website" tabindex="-1" autocomplete="off"></label>
+    <button>Send RSVP</button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+
+<script>
+// EDIT: paste your Google Apps Script web app URL between the quotes
+const SCRIPT_URL = "";
+
+const form = document.getElementById("form");
+const status = document.getElementById("status");
+
+function update() {
+  form.querySelectorAll("[data-show]").forEach(box => {
+    const picked = form.querySelector(`input[name="${box.dataset.show}"][value="Yes"]`);
+    const show = picked.checked && !picked.matches(":disabled");
+    box.hidden = box.disabled = !show;
+  });
+}
+form.addEventListener("change", update);
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!SCRIPT_URL) {
+    status.textContent = "Preview only: this reply hasn’t been saved.";
+    return;
+  }
+  const button = form.querySelector("button");
+  button.disabled = true;
+  status.textContent = "Sending…";
+  try {
+    const res = await fetch(SCRIPT_URL, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+    if (!(await res.json()).ok) throw new Error();
+    form.reset();
+    update();
+    status.textContent = "Thank you, your RSVP is in.";
+  } catch {
+    status.textContent = "That didn’t send. Please try again, or message us directly.";
+  }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>
