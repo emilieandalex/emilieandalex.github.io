@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title> Emilie and Alex's wedding</title>
+<title>Emilie and Alex’s wedding</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f4f8;--ink:#26213a;--heather:#59407a;--moss:#53684a;--line:#c9c5d8;--card:#fff}
@@ -32,15 +32,15 @@ button{font:700 1rem Karla,sans-serif;background:var(--heather);color:#fff;borde
 </style>
 </head>
 <body>
-
+ 
 <!-- EDIT: names, date and venue -->
 <header><div>
   <h1>Emilie and Alex</h1>
-  <p>Saturday 3rd July 2027<br>Villa Quai Stuam </p>
+  <p>Saturday 3rd July 2027<br>Villa Quai Stuam</p>
 </div></header>
-
+ 
 <nav><a href="#day">The day</a><a href="#travel">Travel and stay</a><a href="#rsvp">RSVP</a></nav>
-
+ 
 <section id="day">
   <h2>The day</h2>
   <dl>
@@ -50,33 +50,36 @@ button{font:700 1rem Karla,sans-serif;background:var(--heather);color:#fff;borde
     <dt>What to wear</dt><dd>Smart. Kilts very welcome.</dd>
   </dl>
 </section>
-
+ 
 <section id="travel">
   <h2>Travel and stay</h2>
   <p>Add the venue address, parking, the nearest station, taxi numbers and a few places to stay.</p>
   <h3>Gifts</h3>
   <p>Add your gift list or a note here.</p>
 </section>
-
+ 
 <section id="rsvp">
   <h2>RSVP</h2>
-  <p>Please reply by 1 April 2027</p>
-  <form id="form">
+  <p>Please reply by 1 April 2027. Each wedding guest should send their own reply.</p>
+  <form id="form" autocomplete="off">
     <label>Your name(s) <input name="names" required></label>
     <label>Email <input type="email" name="email" required></label>
-
+ 
     <fieldset>
       <legend>Will you come to the wedding?</legend>
       <label><input type="radio" name="wedding" value="Yes" required>Yes</label>
       <label><input type="radio" name="wedding" value="No">No</label>
       <fieldset data-show="wedding" hidden disabled>
-        <label><input type="radio" name="Menu Selection" value="Standard"
-        <label><input type="radio" name="Menu Selection" value="Vegetarian"        
-        <label>Dietary needs and allergies (say who) <textarea name="dietary"></textarea></label>
+        <fieldset>
+          <legend>Which menu would you like?</legend>
+          <label><input type="radio" name="menu" value="Standard" required>Standard</label>
+          <label><input type="radio" name="menu" value="Vegetarian">Vegetarian</label>
+        </fieldset>
+        <label>Dietary needs and allergies <textarea name="dietary"></textarea></label>
         <label>A song that will get you dancing <input name="song"></label>
       </fieldset>
     </fieldset>
-
+ 
     <fieldset>
       <legend>Will you come to the welcome drinks on Friday?</legend>
       <label><input type="radio" name="drinks" value="Yes" required>Yes</label>
@@ -96,21 +99,21 @@ button{font:700 1rem Karla,sans-serif;background:var(--heather);color:#fff;borde
         </fieldset>
       </fieldset>
     </fieldset>
-
+ 
     <label>Anything else? <textarea name="message"></textarea></label>
     <label class="trap" aria-hidden="true">Leave blank <input name="website" tabindex="-1" autocomplete="off"></label>
     <button>Send RSVP</button>
     <p id="status" role="status"></p>
   </form>
 </section>
-
+ 
 <script>
 // EDIT: paste your Google Apps Script web app URL between the quotes
 const SCRIPT_URL = "";
-
+ 
 const form = document.getElementById("form");
 const status = document.getElementById("status");
-
+ 
 function update() {
   form.querySelectorAll("[data-show]").forEach(box => {
     const picked = form.querySelector(`input[name="${box.dataset.show}"][value="Yes"]`);
@@ -119,7 +122,9 @@ function update() {
   });
 }
 form.addEventListener("change", update);
-
+// Start empty, even if the browser remembers earlier answers
+window.addEventListener("pageshow", () => { form.reset(); update(); });
+ 
 form.addEventListener("submit", async e => {
   e.preventDefault();
   if (!SCRIPT_URL) {
@@ -143,3 +148,4 @@ form.addEventListener("submit", async e => {
 </script>
 </body>
 </html>
+ 
