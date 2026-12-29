@@ -33,15 +33,15 @@ fieldset.group,form>.group>fieldset{border:0;padding:0;margin-left:0}
 </style>
 </head>
 <body>
-
+ 
 <!-- EDIT: names, date and venue -->
 <header><div>
   <h1>Emilie and Alex</h1>
   <p>Saturday 3rd July 2027<br>Villa Quai Sturm</p>
 </div></header>
-
+ 
 <nav><a href="#day">The day</a><a href="#travel">Travel and stay</a><a href="#rsvp">RSVP</a></nav>
-
+ 
 <section id="day">
   <h2>The day</h2>
   <dl>
@@ -51,7 +51,7 @@ fieldset.group,form>.group>fieldset{border:0;padding:0;margin-left:0}
     <dt>What to wear</dt><dd>Smart and comfortable in the heat.</dd>
   </dl>
 </section>
-
+ 
 <section id="travel">
   <h2>Travel and stay</h2>
   <dl>
@@ -64,7 +64,7 @@ fieldset.group,form>.group>fieldset{border:0;padding:0;margin-left:0}
     <dd><ul><li>Au Pont Corbeau - Classic Alsacian Winstub, a great place to have lunch.<br>21 Quai Saint-Nicolas, 67000 Strasbourg, France</li></ul></dd>
   </dl>
 </section>
-
+ 
 <section id="rsvp">
   <h2>RSVP</h2>
   <p>Please reply by 1 April 2027, and please complete a seperate entry for each guest.</p>
@@ -77,7 +77,7 @@ fieldset.group,form>.group>fieldset{border:0;padding:0;margin-left:0}
   <form id="form" autocomplete="off" hidden>
     <input type="hidden" name="group">
     <label>Your name <input name="names" required></label>
-
+ 
     <fieldset>
       <legend>Will you come to the wedding?</legend>
       <label><input type="radio" name="wedding" value="Yes" required>Yes</label>
@@ -94,32 +94,50 @@ fieldset.group,form>.group>fieldset{border:0;padding:0;margin-left:0}
         <label>A song that will get you dancing <input name="song"></label>
       </fieldset>
     </fieldset>
-
+ 
     <fieldset class="group" data-group="day" hidden disabled>
-    <fieldset>
-      <legend>Will you come to the casual dinner on Friday?</legend>
-      <label><input type="radio" name="friday" value="Yes" required>Yes</label>
-      <label><input type="radio" name="friday" value="No">No</label>
-      <fieldset data-show="friday" hidden disabled>
+      <fieldset>
+        <legend>Will you come to the casual dinner on Friday?</legend>
+        <label><input type="radio" name="friday" value="Yes" required>Yes</label>
+        <label><input type="radio" name="friday" value="No">No</label>
+      </fieldset>
+    </fieldset>
+ 
+    <fieldset class="group" data-group="evening" hidden disabled>
+      <fieldset>
+        <legend>Are you attending Schildmatt?</legend>
+        <label><input type="radio" name="schildmatt" value="Yes" required>Yes</label>
+        <label><input type="radio" name="schildmatt" value="No">No</label>
+        <fieldset data-show="schildmatt" hidden disabled>
+          <fieldset>
+            <legend>Would you like transport to Schildmatt?</legend>
+            <label><input type="radio" name="schildmatt_transport" value="Yes" required>Yes</label>
+            <label><input type="radio" name="schildmatt_transport" value="No">No</label>
+          </fieldset>
+          <fieldset>
+            <legend>What currency would you like to pay in?</legend>
+            <label><input type="radio" name="currency" value="GBP" required>GBP</label>
+            <label><input type="radio" name="currency" value="SEK">SEK</label>
+            <label><input type="radio" name="currency" value="EUR">EUR</label>
+          </fieldset>
         </fieldset>
       </fieldset>
     </fieldset>
-    </fieldset>
-
+ 
     <label>Anything else? <textarea name="message"></textarea></label>
     <label class="trap" aria-hidden="true">Leave blank <input name="website" tabindex="-1" autocomplete="off"></label>
     <button>Send RSVP</button>
     <p id="status" role="status"></p>
   </form>
 </section>
-
+ 
 <script>
 // EDIT: paste your Google Apps Script web app URL between the quotes
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLmLMrc2WhNnFHDpIOCZNkIKkzbd0RzeYVlUbMRJ6SH_XlMsfCL-b4zZWNu3b2faNs/exec";
-
+ 
 const form = document.getElementById("form");
 const status = document.getElementById("status");
-
+ 
 function update() {
   form.querySelectorAll("[data-show]").forEach(box => {
     const picked = form.querySelector(`input[name="${box.dataset.show}"][value="Yes"]`);
@@ -128,11 +146,11 @@ function update() {
   });
 }
 form.addEventListener("change", update);
-
+ 
 // Passwords are checked by the Google script, so none are stored in this page
 const codeBox = document.getElementById("code");
 const gateStatus = document.getElementById("gate-status");
-
+ 
 async function unlock() {
   if (!SCRIPT_URL) {
     gateStatus.textContent = "The RSVP form isn’t connected yet.";
@@ -164,7 +182,7 @@ document.getElementById("unlock").addEventListener("click", unlock);
 document.getElementById("code").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
 // Start empty, even if the browser remembers earlier answers
 window.addEventListener("pageshow", () => { form.reset(); update(); });
-
+ 
 form.addEventListener("submit", async e => {
   e.preventDefault();
   if (!SCRIPT_URL) {
@@ -188,3 +206,4 @@ form.addEventListener("submit", async e => {
 </script>
 </body>
 </html>
+ 
