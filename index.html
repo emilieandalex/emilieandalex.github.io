@@ -97,21 +97,10 @@ fieldset.group,form>.group>fieldset{border:0;padding:0;margin-left:0}
 
     <fieldset class="group" data-group="day" hidden disabled>
     <fieldset>
-      <legend>Will you come to the welcome drinks on Friday?</legend>
-      <label><input type="radio" name="drinks" value="Yes" required>Yes</label>
-      <label><input type="radio" name="drinks" value="No">No</label>
-      <fieldset data-show="drinks" hidden disabled>
-        <label>How many of you? <input type="number" name="drinks_count" min="1" max="10" required></label>
-        <label>When will you arrive?
-          <select name="drinks_arrival" required><option value="">Choose a time</option><option>Around 7pm</option><option>Around 8pm</option><option>9pm or later</option></select>
-        </label>
-        <fieldset>
-          <legend>Would you like a lift or shuttle?</legend>
-          <label><input type="radio" name="lift" value="Yes" required>Yes</label>
-          <label><input type="radio" name="lift" value="No">No</label>
-          <fieldset data-show="lift" hidden disabled>
-            <label>Where should we pick you up? <input name="pickup" required></label>
-          </fieldset>
+      <legend>Will you come to the casual dinner on Friday?</legend>
+      <label><input type="radio" name="friday" value="Yes" required>Yes</label>
+      <label><input type="radio" name="friday" value="No">No</label>
+      <fieldset data-show="friday" hidden disabled>
         </fieldset>
       </fieldset>
     </fieldset>
