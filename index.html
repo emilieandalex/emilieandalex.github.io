@@ -1,217 +1,37 @@
-<!doctype html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Emilie and Alex’s wedding</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f3f4f8;--ink:#26213a;--heather:#59407a;--moss:#53684a;--line:#c9c5d8;--card:#fff}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.15}
-header{background:var(--heather);color:#fff;padding:18vh 24px 12vh}
-header div,section,nav{max-width:640px;margin:auto}
-h1{font-size:clamp(3rem,12vw,6rem);margin:0 0 16px}
-nav{display:flex;gap:24px;padding:16px 24px;flex-wrap:wrap}
-a{color:var(--heather)}
-section{padding:40px 24px;border-top:1px solid var(--line)}
-h2{font-size:2rem;margin-top:0}
-dt{font-weight:700;color:var(--moss)}
-dd{margin:0 0 20px}
-fieldset{border:0;margin:0 0 20px;padding:0}
-fieldset fieldset{border-left:3px solid var(--moss);padding-left:16px;margin-top:12px}
-legend{font-weight:700;padding:0;margin-bottom:6px}
-label{display:block;margin-bottom:12px}
-input:not([type=radio]),select,textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:inherit}
-input[type=radio]{accent-color:var(--heather);margin-right:8px}
-button{font:700 1rem Karla,sans-serif;background:var(--heather);color:#fff;border:0;border-radius:4px;padding:14px 28px;cursor:pointer}
-.trap{position:absolute;left:-9999px}
-fieldset.group,form>.group>fieldset{border:0;padding:0;margin-left:0}
-[hidden]{display:none}
-</style>
-</head>
-<body>
- 
-<!-- EDIT: names, date and venue -->
-<header><div>
-  <h1>Emilie and Alex</h1>
-  <p>Saturday 3rd July 2027<br>Villa Quai Sturm</p>
-</div></header>
- 
-<nav><a href="#day">The day</a><a href="#travel">Travel and stay</a><a href="#rsvp">RSVP</a></nav>
- 
-<section id="day">
-  <h2>The day</h2>
-  <dl>
-    <dt>The Ceremony, 4pm</dt><dd>Will take place at the town hall. <br>9 Rue Brûlée, 67000 Strasbourg, France. Please arrive by 3:45pm</dd>
-    <dt>Drinks Reception, 4:30-6pm</dt><dd>We will make our way to the venue, for drinks and a mingle. <br>1 Quai Jacques-Sturm, 67000 Strasbourg, France.</dd>
-    <dt>Dinner and dancing, 6pm to late</dt><dd>Same place.</dd>
-    <dt>What to wear</dt><dd>Smart and comfortable in the heat.</dd>
-  </dl>
-</section>
+// Saves each RSVP as a row in the Google Sheet this script belongs to.
+const FIELDS = ["names", "email", "wedding", "wedding_count", "dietary", "song",
+  "drinks", "drinks_count", "drinks_arrival", "lift", "pickup", "message",
+  "menu", "group",
+  "schildmatt", "schildmatt_transport", "currency", "friday", "schildmatt_dietary"];
 
-<section id="Friday">
-  <h2>Friday dinner</h2>
-  <dl>
-    <dt>Dinner address</dt><dd>Restaurant de Tarte Flambee, Strasbourg, France</dd>
-    <dt>6pm-10pm</dt><dd>We are planning a relaxed evening where we can all catch up before the big day and enjoy Tarte Flambee, and Alsacian classic!</dd>
-  </dl>
-</section>
- 
-<section id="travel">
-  <h2>Travel and stay</h2>
-  <dl>
-    <dt>Venue address</dt><dd>1 Quai Jacques-Sturm, 67000 Strasbourg, France</dd>
-    <dt>Ceremony address</dt><dd>9 Rue Brûlée, 67000 Strasbourg, France</dd>
-    <dt>Transport recommendations</dt><dd>The closest large airport is Basel (~1 hour drive to Strasbourg). <br><br> Another good option is that when booking flights directly via lufthansa, you can select 'Strasbourg (SXB)' as a destination. This allows you to fly to Frankfurt with a coach shuttle from Frankfurt airport to Strasbourg included, and this is often cheaper than flights to other airports. <br><br> If you are lucky enough to find flights directly to Strasbourg, the aiport is 20 minutes away from the city.</dd>
-    <dt>Hotel recommendations</dt>
-    <dd><ul><li>Hotel 1</li><li>Hotel 2</li><li>Hotel 3</li></ul></dd>
-    <dt>Resturaunt recommendations</dt>
-    <dd><ul><li>Au Pont Corbeau - Classic Alsacian Winstub, a great place to have lunch.<br>21 Quai Saint-Nicolas, 67000 Strasbourg, France</li></ul></dd>
-  </dl>
-</section>
- 
-<section id="rsvp">
-  <h2>RSVP</h2>
-  <p>Please reply by 1 April 2027, and please complete a seperate entry for each guest.</p>
-  
-<div id="gate">
-    <label>Enter the password from your invitation <input id="code" autocomplete="off"></label>
-    <button type="button" id="unlock">Continue</button>
-    <p id="gate-status" role="status"></p>
-  </div>
-  <form id="form" autocomplete="off" hidden>
-    <input type="hidden" name="group">
-    <label>Your name <input name="names" required></label>
- 
-    <fieldset>
-      <legend>Will you come to the wedding?</legend>
-      <label><input type="radio" name="wedding" value="Yes" required>Yes</label>
-      <label><input type="radio" name="wedding" value="No">No</label>
-      <fieldset data-show="wedding" hidden disabled>
-        <fieldset class="group" data-group="day" hidden disabled>
-        <fieldset>
-          <legend>Which menu would you like?</legend>
-          <label><input type="radio" name="menu" value="Standard" required>Standard</label>
-          <label><input type="radio" name="menu" value="Vegetarian">Vegetarian</label>
-        </fieldset>
-        </fieldset>
-        <label>Dietary needs and allergies <textarea name="dietary"></textarea></label>
-        <label>A song that will get you dancing <input name="song"></label>
-      </fieldset>
-    </fieldset>
- 
-    <fieldset class="group" data-group="day" hidden disabled>
-      <fieldset>
-        <legend>Will you come to the casual dinner on Friday?</legend>
-        <label><input type="radio" name="friday" value="Yes" required>Yes</label>
-        <label><input type="radio" name="friday" value="No">No</label>
-      </fieldset>
-    </fieldset>
- 
-    <fieldset class="group" data-group="evening" hidden disabled>
-      <fieldset>
-        <legend>Are you attending Schildmatt?</legend>
-        <label><input type="radio" name="schildmatt" value="Yes" required>Yes</label>
-        <label><input type="radio" name="schildmatt" value="No">No</label>
-        <fieldset data-show="schildmatt" hidden disabled>
-          <fieldset>
-            <legend>Would you like transport to Schildmatt?</legend>
-            <label><input type="radio" name="schildmatt_transport" value="Yes" required>Yes</label>
-            <label><input type="radio" name="schildmatt_transport" value="No">No</label>
-          </fieldset>
-          <fieldset>
-            <legend>What currency would you like to pay in?</legend>
-            <label><input type="radio" name="currency" value="GBP" required>GBP</label>
-            <label><input type="radio" name="currency" value="SEK">SEK</label>
-            <label><input type="radio" name="currency" value="EUR">EUR</label>
-          </fieldset>
-        </fieldset>
-      </fieldset>
-    </fieldset>
- 
-    <label>Anything else? <textarea name="message"></textarea></label>
-    <label class="trap" aria-hidden="true">Leave blank <input name="website" tabindex="-1" autocomplete="off"></label>
-    <button>Send RSVP</button>
-    <p id="status" role="status"></p>
-  </form>
-</section>
- 
-<script>
-// EDIT: paste your Google Apps Script web app URL between the quotes
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLmLMrc2WhNnFHDpIOCZNkIKkzbd0RzeYVlUbMRJ6SH_XlMsfCL-b4zZWNu3b2faNs/exec";
- 
-const form = document.getElementById("form");
-const status = document.getElementById("status");
- 
-function update() {
-  form.querySelectorAll("[data-show]").forEach(box => {
-    const picked = form.querySelector(`input[name="${box.dataset.show}"][value="Yes"]`);
-    const show = picked.checked && !picked.matches(":disabled");
-    box.hidden = box.disabled = !show;
-  });
-}
-form.addEventListener("change", update);
- 
-// Passwords are checked by the Google script, so none are stored in this page
-const codeBox = document.getElementById("code");
-const gateStatus = document.getElementById("gate-status");
- 
-async function unlock() {
-  if (!SCRIPT_URL) {
-    gateStatus.textContent = "The RSVP form isn’t connected yet.";
-    return;
-  }
-  gateStatus.textContent = "Checking…";
-  let result;
+// EDIT: your passwords (lower case). Don't upload this file to GitHub.
+const CODES = { "change-me-day": "day", "change-me-evening": "evening" };
+
+function doPost(e) {
+  const p = e.parameter;
+  const code = String(p.code || "").trim().toLowerCase();
+  const group = Object.prototype.hasOwnProperty.call(CODES, code) ? CODES[code] : null;
+  if (!group) return reply(false);
+  if (p.action === "check") return reply(true, group);
+  if (p.website) return reply(true); // spam trap
+  p.group = group; // trust the password, not the page
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
   try {
-    const res = await fetch(SCRIPT_URL, { method: "POST", body: new URLSearchParams({ action: "check", code: codeBox.value }) });
-    result = await res.json();
-  } catch {
-    gateStatus.textContent = "We couldn’t check that. Please try again.";
-    return;
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    if (sheet.getLastRow() === 0) sheet.appendRow(["received"].concat(FIELDS));
+    const row = FIELDS.map(function (f) {
+      const v = String(p[f] || "").slice(0, 1000);
+      return /^[=+\-@]/.test(v) ? "'" + v : v; // stop text running as a formula
+    });
+    sheet.appendRow([new Date()].concat(row));
+  } finally {
+    lock.releaseLock();
   }
-  if (!result.ok) {
-    gateStatus.textContent = "That password isn’t right. Please check your invitation.";
-    return;
-  }
-  const group = result.group;
-  form.elements.group.value = group;
-  form.querySelectorAll("[data-group]").forEach(box => {
-    box.hidden = box.disabled = box.dataset.group !== group;
-  });
-  update();
-  document.getElementById("gate").hidden = true;
-  form.hidden = false;
+  return reply(true);
 }
-document.getElementById("unlock").addEventListener("click", unlock);
-document.getElementById("code").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
-// Start empty, even if the browser remembers earlier answers
-window.addEventListener("pageshow", () => { form.reset(); update(); });
- 
-form.addEventListener("submit", async e => {
-  e.preventDefault();
-  if (!SCRIPT_URL) {
-    status.textContent = "Preview only: this reply hasn’t been saved.";
-    return;
-  }
-  const button = form.querySelector("button");
-  button.disabled = true;
-  status.textContent = "Sending…";
-  try {
-    const res = await fetch(SCRIPT_URL, { method: "POST", body: new URLSearchParams([...new FormData(form), ["code", codeBox.value]]) });
-    if (!(await res.json()).ok) throw new Error();
-    form.reset();
-    update();
-    status.textContent = "Thank you, your RSVP is in.";
-  } catch {
-    status.textContent = "That didn’t send. Please try again, or message us directly.";
-  }
-  button.disabled = false;
-});
-</script>
-</body>
-</html>
- 
+
+function reply(ok, group) {
+  return ContentService.createTextOutput(JSON.stringify({ ok: ok, group: group }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
